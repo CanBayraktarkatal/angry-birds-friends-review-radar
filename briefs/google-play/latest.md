@@ -1,103 +1,123 @@
-# LiveOps Brief — Angry Birds Friends — Google Play — 2026-11-23
+# LiveOps Brief — Angry Birds Friends — Google Play — 2026-11-30
 
-_Source: [Google Play](https://play.google.com/store/apps/details?id=com.rovio.angrybirdsfriends&hl=en) · 265 new reviews this run · 873 classified in total_
+_Source: [Google Play](https://play.google.com/store/apps/details?id=com.rovio.angrybirdsfriends&hl=en) · 215 new reviews this run · 916 classified in total_
 
-# LIVEOPS BRIEF — Angry Birds Friends (Google Play, Last 90 Days)
+# LIVEOPS BRIEF — ANGRY BIRDS FRIENDS
+**Google Play · 90-Day Review Window · 494 reviews · US only**
 
 ---
 
 ## 1. HEADLINE
 
-Build health is the primary store-rating threat: ad-flow freezes and mid-session crashes dominate the highest-upvoted negative reviews and account for the single largest negative theme cluster, and they must be fixed before any LiveOps initiative on top of the broken experience will land.
+Build health is the primary store-rating threat: bugs and broken ad flows account for the highest-thumbs reviews and the lowest average rating of any theme (1.74), and they are actively blocking rewards delivery — the one moment that should feel good.
 
 ---
 
 ## 2. TOP 3 PLAYER PAIN POINTS
 
-### Pain Point 1 — Ad-flow and performance crashes (Build Health)
-
+### Pain Point 1 — Game Freezes and Crashes, Especially in Ad-Reward Flows
 **Evidence:**
-`bugs_performance` is the largest negative theme by volume (44 of 112 negative reviews) and carries the lowest average rating of any high-volume theme at 1.72. Five of the fifteen most-upvoted reviews describe the same failure pattern: the game freezes during or immediately after a rewarded ad, the bonus is never delivered, and the player must hard-restart. One review explicitly notes the bug has been unacknowledged for over a year. Combined upvotes on bugs_performance reviews in the top list: 147 — more than any other theme. Version 14.8.0 is the epicenter; it appears in the majority of freeze/crash reports and is also the highest-volume review version (173 reviews).
+- `bugs_performance` is the single largest negative theme: 43 of 117 negative reviews (1–2 star), average rating 1.74.
+- The five most-upvoted negative reviews all describe freeze/crash behavior — collectively ~575 thumbs-up, dwarfing every other signal in the dataset.
+- The freeze pattern is specifically tied to rewarded-ad completion: players watch the full ad, the game locks, and the earned power-up is never delivered. At least one reviewer notes this has been unaddressed for over a year.
+- A separate critical bug (Piggy Magic not unlocking after all 24 stars earned) has 535 thumbs-up — the single most-resonant review in the window — confirming that progression-gate bugs carry enormous surface-area anger.
+- Volume peaked on 14.8.0 (most bug reviews), with some improvement on 14.9.0, but the freeze issue persists.
 
-**Hypothesis for fix — Build Health lever:**
-The rewarded-ad SDK integration has a race condition or timeout failure that is not handled gracefully (no retry, no fallback reward grant, no session recovery). A server-side reward-grant confirmation decoupled from ad-view completion, combined with a freeze watchdog that auto-saves state and exits cleanly, would eliminate the score/power-up loss that converts a tolerable bug into a 1-star review and uninstall.
+**Hypothesis for a fix:**
+Players are losing earned rewards at the exact moment of highest investment (ad watch + good score). Each broken reward delivery is a double loss: wasted time and a missing power-up. This is the fastest single driver of negative store ratings.
 
-**Immediate action:** Escalate as P0 to engineering before next event launch. A broken ad-reward flow is simultaneously a revenue leak and a ratings lever — fixing it recovers both.
+**Live-ops lever: Build health.**
+This cannot be solved with a live-ops workaround. Required actions: (a) immediate hotfix priority on the ad-SDK freeze and reward-delivery confirmation logic; (b) a grace-token system — if the ad-reward handshake fails server-side, auto-grant the reward on next session open rather than silently dropping it. The latter is a live-ops-configurable safety net that can ship before the full SDK fix.
 
 ---
 
-### Pain Point 2 — Tournament content is stale and perceived as unfair (Event Calendar + Matchmaking/Difficulty Pacing)
-
+### Pain Point 2 — UX Format Change Removed Auto-Advance; Veterans Reject the New Play Flow
 **Evidence:**
-`tournaments_fairness` has the single lowest average rating across all themes at **1.0** (5 reviews, all 1-star). The highest-upvoted review in the entire dataset (99 thumbs-up, score: 2, veteran player) calls tournament content "repetitive and uninspired" compared to past IP-licensed events like Star Wars. The second-highest negative upvote (32 thumbs-up, score: 1, veteran player, v14.9.0) explicitly says "rigged physics and anchored pigs have destroyed skill-based gameplay." `live_events` averages 2.0 and has 3 of its 4 reviews in the 1–2-star bucket. These are low-volume themes but carry outsized community signal via upvotes.
+- The second-most-upvoted review (327 thumbs-up, score 1, veteran, 14.9.0) explicitly names the removal of auto-advance as the trigger for disengagement.
+- A second veteran review (27 thumbs-up, score 1) calls for reverting to "how it played five years ago."
+- `ux_ui` average rating: 2.0. All 6 UX/UI negative reviews are in the 1–2-star band.
+- The veteran cohort's average rating is 1.86 — the lowest of any tenure group — and UX/UI and tournaments_fairness cluster disproportionately in that group.
 
-**Hypothesis for fix — Event Calendar + Difficulty Pacing levers:**
-Two distinct problems are being conflated by players. First, the event calendar has rotated to lower-novelty content; introducing one high-production themed tournament per month (licensed IP or a fresh original theme with custom visuals/sounds) would address the "sameness" fatigue. Second, the physics/anchoring complaint suggests that difficulty tuning in competitive tiers has drifted toward pay-to-win or luck-based outcomes, undermining the skill identity of the format. A difficulty-pacing audit of top-tier tournament levels — specifically checking whether physics variance or anchor placement correlates with power-up purchase prompts — is warranted.
+**Hypothesis for a fix:**
+Auto-advance removal added friction to the core gameplay loop that veteran players had internalised as the "correct" feel of the game. For players with thousands of tournament attempts in muscle memory, the new flow feels like regression, not improvement. This is a retention risk concentrated in the highest-LTV segment.
+
+**Live-ops lever: Difficulty pacing / event calendar.**
+Test a "Classic Mode" toggle — either as a persistent setting or as a limited-time event format — that restores auto-advance. This surfaces player preference data without a full rollback, and gives veterans a reason to re-engage while the new format is evaluated with newer players.
 
 ---
 
-### Pain Point 3 — Ad volume and UX friction (Offer Pressure + UX/UI)
-
+### Pain Point 3 — Tournament Content Perceived as Repetitive and Skill-Degraded
 **Evidence:**
-`ads` averages 2.22 with 15 of its 23 reviews in the 1–2-star bucket. `monetization` averages 2.06 with 13 of 18 reviews negative. `ux_ui` averages 2.29. The 26-upvote review (score: 1) describes ads that cannot be closed, forcing a full game restart. Another (score: 1) describes the ad-reward redirect loop sending players to the Google Play store and stripping earned power-ups. The veteran UX/UI review (27 upvotes, score: 1) wants the game to revert to its format from five years ago — suggesting cumulative monetization surface changes have degraded perceived game quality over time.
+- `tournaments_fairness` has the lowest average rating of any theme: 1.0 (all 5 reviews are 1-star).
+- The most-upvoted tournament review (32 thumbs-up, score 1, veteran) accuses the game of rigged physics and "anchored pigs" destroying skill-based play.
+- A veteran review with 99 thumbs-up (score 2) explicitly contrasts current tournament content unfavorably against past licensed IP events (Star Wars named directly), framing current events as "repetitive and uninspired."
+- `live_events` average rating: 2.33; 4 of 6 live-events reviews are in the 1–2-star band.
 
-**Hypothesis for fix — Offer Pressure lever:**
-Non-closeable ads and broken redirect flows are build-health sub-issues (linked to Pain Point 1) but the underlying driver here is ad density and placement creating frustration headroom with zero tolerance for failure. Reducing interstitial frequency in high-tension moments (post-good-score, mid-tournament-run) and enforcing a strict close-button SLA on all ad units would reduce friction. A soft-currency "skip ad" token offered at reasonable earn rates could convert ad-haters into light spenders rather than churners.
+**Hypothesis for a fix:**
+Two distinct but reinforcing issues: (a) level design has introduced elements veterans read as luck-based rather than skill-based, devaluing the competitive format; (b) the event creative cadence has narrowed, removing the IP-themed variety that drove excitement historically. Together they erode the core weekly tournament identity that retains invested players.
+
+**Live-ops lever: Event calendar + matchmaking.**
+On content: re-introduce at least one high-creative-investment themed tournament per month (original IP or licensed — confirm rights availability). On fairness: audit the last three tournament series for "anchored pig" mechanic prevalence and run a level-design review against skill-expression benchmarks before the next publish. On matchmaking: if score brackets are placing low-power-up players against high-power-up players, adjust bracket logic — this feeds the "rigged" perception even when physics are working correctly.
 
 ---
 
 ## 3. VETERAN VS NEW PLAYER READ
 
-**Tenure data caveat first:** 427 of 465 reviews (92%) have unknown tenure. The identifiable tenure breakdown is 19 veterans, 13 returning, and 6 new players — collectively too small to support statistically reliable segmentation. Treat the following as directional signal only, not a confident read.
+**Tenure data caveat first:** 452 of 494 reviews (91.5%) have unknown tenure. The labeled split is 22 veterans, 14 returning, 6 new. These are very thin samples — no behavioral conclusions should be treated as statistically reliable. What follows is directionally interesting but should not drive major resource allocation without corroboration from internal cohort data.
 
-**What the thin data does show:**
+**What the data does show:**
+- Veterans rate the game 1.86 on average. Their theme breakdown clusters around `bugs_performance`, `economy_rewards`, `tournaments_fairness`, and `monetization` — every theme that relates to the core competitive loop being broken or gated.
+- New players rate the game 4.0 on average. Their tiny sample (6 reviews) skews toward praise and shows no monetization or fairness complaints — consistent with new players not yet hitting the tournament/economy walls.
+- Returning players rate the game 4.21, with monetization appearing (2 reviews) but no fairness or economy complaints — suggesting players who lapsed and came back are re-encountering the product fresh, not through the lens of degraded trust.
 
-| Segment | Avg Rating | Primary Themes |
-|---|---|---|
-| Veteran (n=19) | **2.0** | bugs_performance, economy_rewards, tournaments_fairness, monetization |
-| Returning (n=13) | 4.15 | praise, monetization |
-| New (n=6) | 4.0 | praise, bugs_performance |
+**Directional read (stated with appropriate low confidence):**
+Veterans are experiencing the game as a deteriorating competitive product where the skill loop is compromised and rewards feel worse. New players are experiencing a functional, fun puzzle game and haven't reached the friction points yet. This is a classic "leaky bucket" pattern: acquisition is working well enough to sustain ratings in aggregate (3.95 average, 65.8% five-star), but the competitive core is quietly failing its most invested players.
 
-Veterans are the only tenure segment rating below 3.0, and their theme mix — economy_rewards, tournaments_fairness, monetization — points to long-term value erosion: they remember a more generous or more skill-rewarding version of the game. The two most-upvoted negative reviews are both explicitly from veteran players. New and returning players rate the game positively and skew toward praise, with bugs as a secondary irritant for new players.
-
-**The honest read:** Veterans are disproportionately dissatisfied but vastly underrepresented in this review sample. The 99-upvote veteran review suggests there is a larger silent veteran population who agree but did not write their own review. Do not assume new player satisfaction is stable — the sample is 6 people.
+**What to do with this:** Pull internal D30/D90/D180 retention by acquisition cohort and cross-reference with tournament entry rates. If veterans are churning before newer players reach tournament depth, the aggregate store rating is masking a structural LTV problem.
 
 ---
 
 ## 4. RETENTION RISK
 
-**Churn signal:** 11.4% of reviews are flagged as churn-risk. Within the negative review set (112 reviews), the dominant failure modes are bugs that destroy session outcomes (score lost, power-up lost, forced restart) and a perceived long-term decline in content quality and fairness. At least one upvoted review explicitly ends with a permanent uninstall.
+**Churn signal:** 11.3% of reviews are flagged as churn-risk. With 23.7% negative-share reviews, the reviews driving that signal are concentrated in `bugs_performance`, `ads`, `monetization`, and `tournaments_fairness` — all themes where the average rating is below 2.0.
 
-**Highest-risk segment: Veterans.**
-The combination of low tenure-based rating (2.0), economy_rewards and tournaments_fairness as their top complaint themes, and the upvoted "rigged" and "revert to five years ago" reviews describes a player who has invested real time (and likely real money) and now perceives the return on that investment as declining. These players are not rage-quitting over a single bad session — they are concluding the game has structurally changed against them. That is a harder churn to reverse than a bug fix.
+**Highest-risk segment: Engaged veterans in the tournament core loop.**
+The evidence:
+- Average rating 1.86 among labeled veterans.
+- Their complaints span economy, fairness, bugs, and monetization simultaneously — this is multi-vector disillusionment, not a single fixable grievance.
+- The auto-advance UX change and the physics/fairness complaints have 300+ combined thumbs-up, indicating these reviews are resonating with a silent majority beyond those who wrote in.
+- Critically, veterans churning from a 14-year-old game are not coming back. Reacquisition cost for this segment is effectively infinite.
 
-**Secondary risk: Mid-funnel players losing progress to crashes.** The rewarded-ad freeze that voids a good score mid-tournament is a high-anger event arriving at exactly the moment a player is most engaged. That is a churn accelerant regardless of tenure.
+**Secondary risk: Mid-funnel players hitting the broken ad-reward loop.**
+Players who are not yet paying but are using rewarded ads as their primary power-up source will disengage if the reward delivery is unreliable. This is the most likely path for converting free players to payers — breaking it blocks that conversion funnel entirely, not just retention.
 
-**What is not yet a risk signal:** New player churn is not visible in this data, but the sample is too small to offer comfort. Monitor new-player D1/D7 retention in-product separately.
+**Lower immediate risk: New and returning players.** Ratings are healthy; they haven't reached the friction depth yet. Risk here is medium-term if the build health issues remain unresolved when they do.
 
 ---
 
 ## 5. RECOMMENDED NEXT TESTS
 
-### Test 1 — Rewarded Ad Reward Guarantee
-**Hypothesis:** Players who complete a rewarded ad and do not receive their bonus are significantly more likely to churn and leave a 1-star review than players who receive it reliably.
-**Change:** Implement server-side reward grant that triggers on ad-view-complete signal from the ad network, independent of client-side state. Add a fallback: if client does not confirm receipt within 10 seconds, push the reward via inbox on next session open with an apology message ("We noticed your reward didn't land — here it is").
-**Success metric:** Rewarded-ad completion-to-reward-delivery rate ≥ 99%; bugs_performance 1–2-star review volume down ≥ 20% over 30 days post-release; rewarded-ad engagement rate (plays-per-DAU) increases as trust recovers.
+### Test 1 — Ad-Reward Safety Net
+**Hypothesis:** Players who experience a failed ad-reward handshake and receive nothing will churn at a meaningfully higher rate than those who receive a delayed but guaranteed reward delivery.
+
+**Change:** Implement a server-side reward-escrow system: if the ad-completion callback fires but reward delivery fails to confirm within 30 seconds, write the owed reward to the player's account and deliver it on next session open with an explicit "Here's your missed reward" UI moment.
+
+**Success metric:** Rewarded-ad completion-to-reward-delivery rate (target: >98%); D7 retention for the segment that previously triggered failed-delivery events; store rating trend for `bugs_performance` theme over the following 30 days.
 
 ---
 
-### Test 2 — Themed Tournament Novelty Injection
-**Hypothesis:** Veterans experiencing content fatigue will re-engage if the weekly tournament introduces a visually and mechanically distinct theme on a predictable monthly cadence, reducing the perception that content is repetitive.
-**Change:** For one month, replace one standard weekly tournament slot with a "legacy throwback" event — a high-production theme explicitly referencing a beloved past collaboration (use owned IP if licensed IP is unavailable), with custom level design, distinct visual dressing, and a unique cosmetic reward not available elsewhere. Run against control group receiving standard tournament.
-**Success metric:** Tournament participation rate in test group vs. control; veteran-segment session frequency during event week; post-event review sentiment on `live_events` and `tournaments_fairness` themes (qualitative monitoring, low volume expected).
+### Test 2 — Classic Mode Tournament (Auto-Advance Restored)
+**Hypothesis:** Veteran players who disengaged following the removal of auto-advance will re-enter the tournament loop if given an opt-in format that restores the original flow, without requiring a full product rollback.
+
+**Change:** Run a 2-week limited-time tournament event branded as a "Throwback" or "Classic" format with auto-advance re-enabled as the mode mechanic. Gate entry to players with >90 days tenure (or equivalent internal proxy).
+
+**Success metric:** Tournament entry rate among targeted veteran cohort vs. their prior 4-week baseline; tournament completion rate; session frequency delta during the event window; qualitative review sentiment on `ux_ui` and `live_events` themes during the event period.
 
 ---
 
-### Test 3 — Interstitial Ad Frequency Cap in Tournament Flow
-**Hypothesis:** Reducing interstitial ad interruptions during active tournament sessions will decrease ad-related 1-star reviews and reduce session abandonment without materially impacting ad revenue, because tournament players are higher intent and more likely to convert on direct offers than on interstitials.
-**Change:** A/B test a 50% reduction in interstitial frequency during the tournament play loop for a randomly assigned 20% of non-paying DAU. Offset with a single mid-session contextual offer ("Remove ads for this tournament — one-time 24hr pass for X Bird Coins").
-**Success metric:** Session length and rounds-per-session in test vs. control; ad-theme review sentiment; IAP conversion rate on the 24hr pass offer; net ad revenue delta (guard-rail metric — do not ship if net revenue drops > 5%).
+### Test 3 — High-Creativity Themed Tournament vs. Standard Weekly
+**Hypothesis:** Tournament engagement and positive review rate are suppressed by creative fatigue. A single high-investment themed event will produce measurably higher completion rates and positive sentiment than an equivalent standard-format week.
 
----
+**Change:** Replace one standard weekly tournament with a fully themed event (original IP preferred; licensed IP if rights are available) featuring custom level art, a thematic reward track, and at least one exclusive cosmetic. Run against a holdout region or matched cohort receiving a standard week.
 
-*Brief prepared on 90-day Google Play data, 465 reviews, US market only. iOS, other markets, and in-product behavioral data are absent from this analysis — conclusions should be pressure-tested against telemetry before committing engineering or content resources.*
+**Success metric:** Tournament completion rate (attempt-to-finish); Bird Coin spend during the event week; post-event review volume and average rating for `live_events` and `tournaments_fairness` themes; share of players who complete all tournament levels (depth engagement proxy).
