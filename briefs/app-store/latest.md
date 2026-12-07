@@ -1,99 +1,112 @@
-# LiveOps Brief — Angry Birds Friends — App Store — 2026-11-23
+# LiveOps Brief — Angry Birds Friends — App Store — 2026-12-07
 
-_Source: [App Store](https://apps.apple.com/us/app/angry-birds-friends/id555936735) · 2174 new reviews this run · 4483 classified in total_
+_Source: [App Store](https://apps.apple.com/us/app/angry-birds-friends/id555936735) · 2176 new reviews this run · 4496 classified in total_
 
-# LiveOps Brief — Angry Birds Friends | App Store | 90-Day Review Window
+# LIVEOPS BRIEF — ANGRY BIRDS FRIENDS
+**Store:** App Store | **Window:** 90 days | **Reviews analysed:** 275
 
 ---
 
 ## 1. HEADLINE
 
-Bugs and ads are tanking ratings in the short term, but the deeper churn threat is veteran players losing trust in the reward and tournament structure — if that segment walks, the game loses its highest-LTV cohort.
+Bugs and ads are driving the majority of 1–2 star exits, but tournament structure and pay-to-win perception are the signals most likely to bleed high-value veteran players who have historically carried monetisation.
 
 ---
 
 ## 2. TOP 3 PLAYER PAIN POINTS
 
-### Pain Point 1: Ad Experience Is Broken
-**Evidence:** Ads is the second-largest negative theme (25 of 28 ad mentions are in 1–2-star reviews). Average rating for the ads theme is 1.75 — the second-lowest of any category. Specific review signals: 60-second forced ads triggering on every tap; unsolicited gambling-themed ads appearing without consent. Volume has been consistent across versions 14.6.0 through 14.8.0, so this is not a one-release regression.
+### Pain Point 1 — Bugs & Performance
+**Evidence:** `bugs_performance` is the single largest negative theme: 26 of 33 total bug mentions sit in 1–2 star reviews, producing an average rating of 1.85 across the theme. It is the highest-volume complaint in low-score reviews by a clear margin.
 
-**Hypothesis for fix:** Ad frequency logic is not capped correctly for free players, and ad category filtering (specifically gambling) is either misconfigured or not enforced in relevant markets. A frequency cap and category block would remove the most acute friction without touching revenue meaningfully, since players at this frustration level are already churning.
+**Version signal:** Rating climbed from 3.21 (v14.7.0) → 3.60 (v14.8.0) → 3.83 (v14.9.0), suggesting recent builds are incrementally improving stability, but the absolute score and volume remain damaging.
 
-**LiveOps lever:** Build health (ad SDK config and category allowlist), with a secondary lever of offer pressure (if an ad-removal IAP exists, ensure it is surfaced clearly before players hit the breaking point rather than after).
+**Hypothesis:** A subset of devices or OS configurations is still hitting critical crash/freeze paths. Players experiencing them leave immediately and rate 1 star with no intention to return.
 
----
-
-### Pain Point 2: Bugs and Performance Are Degrading Trust
-**Evidence:** Bugs/performance is the single largest negative theme: 41 total mentions, 29 of those in 1–2-star reviews. Average rating for the theme is 2.1. Version 14.7.0 drew the most reviews (115) and the lowest average rating (3.21), suggesting a specific regression shipped in that build. Ratings partially recovered in 14.8.0 (3.60) and 14.9.0 (3.70), indicating some remediation, but bugs/performance remains the highest-volume complaint overall.
-
-**Hypothesis for fix:** 14.7.0 introduced a stability regression that was partially patched in subsequent builds but not fully resolved — residual crashes or UI glitches are still generating reviews in 14.8.0 and 14.9.0. A focused hotfix sprint targeting the remaining open crash reports from 14.7.0's cohort should close the gap.
-
-**LiveOps lever:** Build health. This is primarily an engineering issue, but LiveOps can support by deploying a goodwill reward (e.g., a Bird Coin or power-up bundle) to players who experienced session crashes, reducing churn conversion from bug encounters.
+**Lever: Build Health**
+Prioritise crash-free rate monitoring by device tier for v14.9.0. If a specific device cohort is under-performing, hotfix before the next major tournament launch. Consider a one-time "sorry gift" (Bird Coins, power-up bundle) pushed to players whose sessions ended in a detected crash — low cost, meaningful signal of accountability.
 
 ---
 
-### Pain Point 3: Reward and Tournament Structure Feels Degraded
-**Evidence:** Economy/rewards averages 1.92 stars; 9 of 12 economy mentions are in 1–2-star reviews. Tournaments/fairness averages 2.0 stars; 5 of 8 mentions are in 1–2-star reviews. Live events averages 2.33. Specific signals from critical reviews: shorter tournament formats with fewer rewards replacing longer formats; prize wheel perceived as rigged to force spending; tournaments characterized as pay-to-win due to power-up dependency. These complaints cluster heavily on veteran players (economy/rewards is the top theme for the veteran tenure segment).
+### Pain Point 2 — Ads Volume & Gambling-Themed Ad Content
+**Evidence:** Ads average 1.83 stars — the second-lowest rated theme. 21 of 24 ad mentions are in 1–2 star reviews. Two detailed critical reviews specifically call out unsolicited gambling-related creatives appearing without player consent (v14.7.0, returning-tenure players). Separate reviews cite ads triggering on every tap.
 
-**Hypothesis for fix:** A recent live-ops decision — likely shortening tournament windows and tightening free reward quantities — has broken the implicit value contract with high-engagement players. The prize wheel specifically may have had drop-rate adjustments that are perceptible to daily players who have long baseline expectations. Restoring one longer-format tournament per month and auditing prize wheel drop rates against their documented odds would address the most explicit complaints.
+**Hypothesis:** Ad mediation is serving high-CPM gambling creatives to a broad audience segment that finds them inappropriate, and the frequency cap is too loose, particularly around reward-claim and between-level moments. This is both a sentiment and a potential regulatory/ASO risk in markets like GB and DE.
 
-**LiveOps lever:** Event calendar (tournament format rotation) and reward curve (prize wheel drop rate audit and potential rebalance). Offer pressure is also implicated — if power-ups are now necessary to compete at top tiers, that is a matchmaking and difficulty pacing problem as much as a monetization one.
+**Lever: Offer Pressure**
+Run an A/B test on ad frequency caps (see Section 5). Immediately audit the ad network allow-list and exclude gambling/casino category creatives from non-consented placements. Rewarded-only ad exposure for players who have completed onboarding is a standard harm-reduction pattern that should be evaluated here.
+
+---
+
+### Pain Point 3 — Tournament Fairness & Pay-to-Win Perception
+**Evidence:** `tournaments_fairness` has the lowest average rating of any actionable theme at 1.40, with 8 of 10 mentions in 1–2 star reviews. Monetisation averages 1.89. Critical reviews explicitly name pay-to-win mechanics and "excessive number of weekly tournaments" as the trigger. Two veteran reviewers on v14.8.0 separately flag shorter tournament formats with reduced rewards. A long-tenured high-spending player on v14.7.0 states they are quitting due to difficulty tuned to force purchases.
+
+**Hypothesis:** The current tournament cadence and difficulty curve create a perceived ceiling where free-to-play progression stalls visibly against paying players, particularly in the weekly tournament league tiers. The shift to shorter formats has reduced the reward ceiling for skilled free players, making the pay gap more legible.
+
+**Lever: Matchmaking + Event Calendar + Reward Curve**
+The matchmaking and reward curve are likely compounding each other: free players are being matched against power-up-heavy opponents *and* earning less per event cycle than previously. Separating power-up usage into distinct brackets (a standard tournament fairness lever) or reintroducing at least one longer-format event per month would address both the fairness perception and the veteran reward regression simultaneously.
 
 ---
 
 ## 3. VETERAN VS NEW PLAYER READ
 
-**Confidence caveat:** Tenure data is very thin. Only 37 of 284 reviews have a resolvable tenure label (21 veteran, 9 returning, 7 new); 247 are unknown. Treat the directional read below as a signal worth monitoring, not a statistically robust finding.
+**Tenure data caveat first:** 242 of 275 reviews (88%) have unknown tenure. The identified veteran pool is 19 reviews, new is 5, returning is 9. No statistical confidence should be placed on the split — treat this as directional signal only.
 
-**What the thin data does show:**
+**What the directional data does say:**
 
-| Segment | Avg Rating | Top Themes |
+| Segment | Avg Rating | Dominant Themes |
 |---|---|---|
-| New (n=7) | 4.57 | Praise (6), progression difficulty (1) |
-| Returning (n=9) | 4.11 | Praise (6), ads (2), live events (1) |
-| Veteran (n=21) | 2.95 | Economy/rewards (7), praise (7), progression difficulty (2), monetization (2), UX/UI (2) |
+| New (n=5) | 4.60 | Praise (4), progression_difficulty (1) |
+| Returning (n=9) | 4.11 | Praise (7), ads (2) |
+| Veteran (n=19) | 2.68 | economy_rewards (7), praise (6), progression_difficulty (2), live_events (2), monetization (2) |
 
-The divergence is directionally clear: new and returning players are largely satisfied and praising the game; veteran players rate it nearly a full star lower and their complaints concentrate on reward degradation and monetization pressure — consistent with the tournament and prize wheel signals in Pain Point 3. One critical veteran review explicitly references quitting after high spending because difficulty now forces purchases. That is a high-LTV churn signal even at small sample size.
+The divergence is directionally meaningful even at this sample size because the gap is large (4.60 new vs 2.68 veteran) and the thematic split is coherent: veterans are specifically raising economy and event structure concerns that require game knowledge to articulate, while new players are largely satisfied or mildly noting difficulty.
 
-**What we cannot say:** We cannot compare complaint rates by tenure on ads or bugs because those themes are dominated by the unknown segment. We cannot calculate tenure-adjusted churn rates from this dataset.
+**Read:** New and returning players are not yet hitting the walls that veterans see. The reward curve, event format changes, and economy squeeze appear to register primarily once players have enough tenure to compare current state to a previous baseline. This is a classic long-game monetisation erosion pattern — it won't show up in aggregate ratings for another 1–2 quarters as today's new players age into the veteran bracket.
 
 ---
 
 ## 4. RETENTION RISK
 
-**Churn signal:** 18.0% of reviews were flagged as churn-risk. The rating distribution is bimodal — 149 five-star reviews versus 76 one-star reviews — which is a classic pattern for a game that retains a loyal base but is actively losing a frustrated minority. The 35.2% negative share is elevated for a franchise title.
+**Churn signal:** 18.2% of reviews in this window are flagged as churn risk. `negative_share_pct` is 35.6%. The bimodal rating distribution (74 × 1-star, 145 × 5-star, with a hollow middle) is characteristic of a game that retains its advocates but is actively losing a meaningful exit-review cohort.
 
-**Most at-risk segment:** Veteran players. They rate lowest (2.95), their complaints are concentrated on structural issues (rewards, monetization, tournament integrity) rather than fixable surface bugs, and the specific review language — "quitting after years of play," "requesting return of old formats" — indicates erosion of a long-standing value proposition rather than a new-user friction point. High-spending veterans who feel the game has become pay-to-win are both the most economically valuable segment and the most difficult to win back once they leave.
+**Highest-risk segment: Mid-to-high-tenure free-to-play players**
 
-**Secondary risk:** The unknown-tenure segment (87% of reviews) contains the bulk of ads and bugs complaints. These are likely mid-funnel free players. If ad experience and stability issues persist, this group converts to churn before monetizing, suppressing both DAU and future IAP pipeline.
+The evidence points here specifically:
+- Veterans rate 2.68 on average and dominate the economy/event complaint themes
+- The explicit "long-time daily player quitting" and "long-time high-spending player quitting" reviews are v14.7.0 signals that pre-date v14.9.0's modest recovery in ratings — it is not yet clear whether those players were retained
+- Economy and tournament fairness complaints cluster in 1–2 star reviews, which are the reviews most correlated with uninstall intent
 
-**Version risk:** 14.7.0 was a negative inflection point. Monitor whether players who first reviewed on 14.7.0 have since returned to the game or represent a lost cohort — this would require cross-referencing review data with internal retention analytics, which is outside this dataset.
+**Secondary risk:** Any player on v14.6.0 or v14.7.0 devices still experiencing the worst ad and bug conditions — average rating of 1.0 for v14.6.0 (n=2, treat with caution) and 3.21 for v14.7.0. If forced-update coverage is not at ~100%, a tail of players on older builds may be experiencing conditions the team believes are fixed.
 
 ---
 
 ## 5. RECOMMENDED NEXT TESTS
 
-### Test 1: Ad Frequency Cap
-**Hypothesis:** Players encountering ads more than N times per session are churning at a meaningfully higher rate than those who see fewer; a session cap will improve D7 retention for free players without materially reducing ad revenue.
+### Test 1 — Ad Frequency Cap Reduction
+**Hypothesis:** Reducing interstitial ad frequency and excluding gambling-category creatives will decrease 1–2 star review rate without a material drop in ad revenue, because current frequency is past the diminishing-returns threshold and generating active uninstalls.
 
-**Change:** A/B test a hard cap of 3 interstitial ads per session for free players (versus current uncapped behavior). Gambling-category ads should be excluded from both arms as a compliance fix, not a test variable.
+**Change:** Halve the interstitial frequency cap for sessions longer than 5 minutes; exclude gambling/casino creative categories from non-rewarded placements network-wide. Run against current config.
 
-**Success metric:** D7 retention for free players; secondary metric is session length. Guard rail: interstitial ad revenue per DAU must not decline more than 10% in the capped arm.
-
----
-
-### Test 2: Longer-Format Tournament Reintroduction
-**Hypothesis:** Veteran players who cite shorter tournaments as a reason to disengage will increase weekly active days and tournament participation if at least one longer-format (multi-day) tournament is available per week alongside the current short formats.
-
-**Change:** Reintroduce one 3-day tournament slot per week in the event calendar for a 4-week test period. Reward structure matches the pre-change baseline that veterans reference. Run against a holdout group receiving the current all-short-format calendar.
-
-**Success metric:** Tournament completion rate and weekly session count among players with 90+ days tenure. Secondary: IAP conversion rate on power-ups (if the veteran frustration is partly about needing to pay to compete, a fairer format may paradoxically improve willingness to spend voluntarily).
+**Success metric:** 1–2 star review rate (ads theme) drops ≥20% week-over-week in the test cohort; ad ARPDAU delta is within ±5% (acceptable trade for sentiment recovery). Monitor Day 7 retention delta between cohorts.
 
 ---
 
-### Test 3: Prize Wheel Transparency Intervention
-**Hypothesis:** Perceived rigging of the prize wheel is driving distrust more than actual drop rates; displaying explicit probability disclosures (required in several markets already) will reduce negative economy/reward reviews and improve spend conversion by increasing trust.
+### Test 2 — Tournament Fairness Bracket: Power-Up Segregated Tier
+**Hypothesis:** Players who compete without power-ups against power-up-heavy opponents perceive the game as pay-to-win and churn; giving them a skill-only bracket will improve retention and rating sentiment among free-to-play mid-tenure players.
 
-**Change:** Add visible drop-rate percentages to the prize wheel UI for one player segment. This requires confirming current disclosed odds are accurate before shipping — if they are not, that is a compliance issue to resolve first regardless of test outcome.
+**Change:** Introduce an optional "Classic" tournament bracket where power-up usage is disabled (or capped at a free baseline). Existing brackets remain unchanged. Surface this as a choice at tournament entry.
 
-**Success metric:** Economy/reward theme sentiment in subsequent reviews (qualitative); prize wheel spend conversion rate (quantitative). If conversion increases in the transparent arm, it confirms trust deficit was suppressing willingness to pay, not price sensitivity.
+**Success metric:** Tournament participation rate in the test group vs control; Day 30 retention for mid-tenure free-to-play players; `tournaments_fairness` and `monetization` theme share in subsequent review pulls. Secondary: conversion rate from Classic → standard bracket (potential upsell signal).
+
+---
+
+### Test 3 — Veteran Reward Recovery Event
+**Hypothesis:** Veterans citing reduced rewards from shorter tournament formats are under-rewarded relative to their historical expectation, and a one-time longer-format event will recover sentiment and re-engage lapsing players before they fully churn.
+
+**Change:** Schedule one extended-format tournament (returning to the previous longer duration) in the next event calendar cycle, explicitly framed in comms as a "fan favourite format." Measure against the standard weekly tournament running concurrently.
+
+**Success metric:** Session frequency and tournament completion rate among players with ≥90 days tenure in the extended-format cohort vs control; store review sentiment in the two-week post-event window (watch for organic veteran praise reviews as a positive signal); revenue per tournament from veteran segment.
+
+---
+
+*Brief prepared on 90-day App Store window, n=275 reviews. US-dominant sample (84%). Findings should be cross-validated against Play Store data and internal event/session telemetry before resourcing decisions are confirmed.*
